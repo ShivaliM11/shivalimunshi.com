@@ -2,16 +2,16 @@
 
 Portfolio website for [shivalimunshi.com](https://shivalimunshi.com).
 
+## Pages
+
+- `index.html`: cover page
+- `log/`: Journey Log
+- `mytake/`: My Take
+- `assets/app.js`: all the content (log entries, My Take posts, links). Edit the lists at the top.
+- `assets/style.css`: styles
+- `assets/media/`: photos and videos for Journey Log entries
+
 ## GitHub Pages
 
-Publish from the `main` branch at `/ (root)` in Settings → Pages.
-Set the custom domain to `shivalimunshi.com`, then enable HTTPS when the certificate is ready.
-
-## Files
-
-- `index.html`: the complete portfolio
-- `media/`: robot demo video and poster
-- `CNAME`: custom domain configuration
-- `.nojekyll`: serves the website as static files
-
-Update these files on `main` to publish future changes.
+Publish from the `main` branch at `/ (root)` in Settings → Pages, custom domain `shivalimunshi.com`, with HTTPS enforced.
+`CNAME` keeps the custom domain; `.nojekyll` serves the files as-is.
