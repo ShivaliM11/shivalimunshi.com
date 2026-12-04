@@ -65,11 +65,11 @@ const SITE = {
   /* My Take: your posts, newest first.
      Separate paragraphs with "\n\n". These are samples: replace them! */
   takes: [
-    { date:"Dec 2026", title:"Welcome to My Take",
+    { date:"Dec 2026", title:".....",
       text:"Hi! This is My Take, the part of my site where I just talk.\n\nJourney Log is the tidy version of my story. This is the messy one: opinions, half-finished thoughts, things I learned the hard way.\n\nUse the arrows to flip between posts. Press Esc to leave." },
-    { date:"Jul 2026", title:"Debugging IR sensors at 2am",
+    { date:"Jul 2026", title:".....",
       text:"Our line follower kept seeing crop stalks that weren't there.\n\nTurns out the IR sensors were picking up noise every time the motors kicked in. The fix was not smarter vision. It was a debounce filter and some patience.\n\nLesson: before you blame the algorithm, check the wiring." },
-    { date:"Jun 2026", title:"Hot take: breadboards are art",
+    { date:"Jun 2026", title:".....",
       text:"A finished breadboard circuit is a little sculpture. Colored wires, careful bends, LEDs blinking on cue.\n\nI will die on this hill." }
   ],
   /* Journey log, newest first. Add a picture or video to any entry with media:
@@ -78,28 +78,28 @@ const SITE = {
        media:{ type:"youtube", id:"VIDEO_ID" }   (YouTube plays on your live site, not in this preview)
      An entry without media shows an empty "add media" frame. */
   log: [
-    { date:"Present", tag:"Work", title:"Research Intern, Microchip & Embedded Systems",
+    { date:"Present", tag:"Work in progress", work:true, title:".....",
       body:["PSU College of Engineering.", "Using VLSI CAD tools to design, implement, and analyze an 8-bit RISC microprocessor datapath comprising an 8-bit 4-to-1 multiplexer, dual-port RAM, and an adder/subtractor circuit.", "Expected result: a 50,000-transistor chip integrating multilevel logic design and CMOS implementation techniques, to be sent for fabrication."] },
-    { date:"Sep 2026", tag:"Intro", title:"Hello, world",
+    { date:"Sep 2026", tag:"Intro", title:".....",
       body:["Welcome to my corner of the internet. This is where I'll log what I'm building, breaking and painting.","Expect chips, robots, circuits and a lot of sketchbook pages."] },
-    { date:"Ongoing", tag:"Research", title:"Designing a 50,000-transistor chip",
+    { date:"Ongoing", tag:"Work in progress", title:".....",
       body:["My current research: VHDL, logic optimization and test generation, working toward a CMOS chip that actually gets fabricated."] },
-    { date:"May – Jul 2026", tag:"Work", title:"Research Assistant, Line Following & Image Processing Robotics",
+    { date:"May – Jul 2026", tag:"Work", title:".....",
       media:{ type:"video", src:"assets/media/robot-demo.mp4", poster:"assets/media/robot-poster.jpg" },
       body:["PSU College of Engineering.", "Built a line-following robot in C on RPi4, driving GPIO-controlled motors and LED indicators from real-time IR sensor feedback to autonomously track crop rows for the ASABE Robotics Competition.", "Designed an image processing pipeline that converts raw RGB camera input into an 8x8 pixel image via greyscale and binary thresholding to detect crop stalks using a LiDAR sensor.", "Built a confirmation/debounce algorithm to filter sensor noise, reliably classifying single stalk, double stalk, or empty ground for automated crop counting across a field."] },
-    { date:"Jul 2026", tag:"Robotics", title:"Counting corn with an 8×8 image",
+    { date:"Jul 2026", tag:"Robotics", title:".....",
       body:["For ASABE Robotics we built a line-following car in C that tracks crop rows and counts stalks.","The camera frame gets squashed to 8×8 pixels and thresholded to black and white. That's enough to tell one stalk from two, once a debounce filter stops the IR noise from lying to you."] },
-    { date:"2026", tag:"Robotics", title:"Teaching a robot to see plants with LiDAR",
+    { date:"2026", tag:"Robotics", title:".....",
       body:["The second half of our ASABE robot: a LiDAR perception system in C that picks plants out of the point cloud, so the car knows what it's driving past and not just where the line is.","Code is on my GitHub under Lidar_Detection."] },
-    { date:"2026", tag:"Computer vision", title:"Waking up drowsy drivers",
+    { date:"2026", tag:"Computer vision", title:".....",
       body:["A real-time detector that watches your eyes. Eye Aspect Ratio from facial landmarks tells it when they've been closed too long.","The alarm escalates in three stages and won't stop until you dismiss it by hand, so you have to actually be awake."] },
-    { date:"Apr 2026", tag:"Cloud", title:"My first chatbot on AWS Bedrock",
+    { date:"Apr 2026", tag:"Cloud", title:".....",
       body:["Built a custom LLM chatbot for the AWS Cloud Architecture certification, using spec-driven, agentic development."] },
-    { date:"Dec 2025", tag:"Circuits", title:"A karaoke circuit, five op-amps deep",
+    { date:"Dec 2025", tag:"Circuits", title:".....",
       body:["Baxandall tone control, a mixer mode, comparators and a 4-level LED volume meter, simulated in Multisim and then built on a breadboard.","Picking 1% resistors to hold the output between 0.5 and 1 V was the unglamorous part that made it work."] },
-    { date:"May – Aug 2025", tag:"Work", title:"Intern, Information & Data Management",
+    { date:"May – Aug 2025", tag:"Work", title:".....",
       body:["Technip Energies, Abu Dhabi.", "Developed an automated Python tool to extract tag numbers from hundreds of P&ID documents into an Excel database.", "Streamlined asset tracking, cutting weekly data processing from hours to minutes and reducing manual entry errors by 18%.", "Collaborated with cross-disciplinary engineering teams, data analysts, and the client to streamline documentation workflows across multiple project portfolios.", "Participated in cross-departmental workshops to identify bottlenecks in existing data management workflows."] },
-    { date:"Aug 2025", tag:"Internship", title:"A summer of P&IDs in Abu Dhabi",
+    { date:"Aug 2025", tag:"Internship", title:".....",
       body:["At Technip Energies I wrote a Python tool that reads tag numbers off hundreds of piping and instrumentation diagrams and drops them into Excel.","Hours of weekly work became minutes, and manual errors fell by 18%."] }
   ]
 };
@@ -231,7 +231,6 @@ PAGES.mytake = (app) => {
         <span class="mt-t">${esc(t.title)}</span>
         <span class="mt-m"><span>${esc(t.date)}</span></span>
         <span class="mt-go" aria-hidden="true">PRESS ▶</span></button></li>`).join("")}</ol>
-      <p class="mt-note">Sample posts. Replace them with your own in the takes list in assets/app.js.</p>
     </main>
     <dialog class="dlg" id="dlg" aria-labelledby="dlgT"><div class="dlg-box" tabindex="-1">
       <div class="dlg-name" id="dlgN"></div>
@@ -289,7 +288,7 @@ PAGES.log = (app) => {
         <div><h1 class="mt-title tt" data-type="JOURNEY_LOG" aria-label="Journey Log"></h1><p>So what have I been up to? Select an entry<span class="cursor" aria-hidden="true"></span></p></div>
         <div class="tw-meta">Entries: <b>${n}</b></div>
       </header>
-      <ol class="tw-menu tl">${L.map((e,i)=>`<li class="${e.tag==="Work"?"work":""}"><span class="tl-date">${esc(e.date)}</span><span class="tl-node" aria-hidden="true"></span><button data-i="${i}"><span class="no">No.${num(i)}</span><span class="t">${esc(e.title)}</span><span class="m"><em>${esc(e.tag)}</em><span>${esc(e.date)}</span></span>${thumb(e.media)}</button></li>`).join("")}</ol>
+      <ol class="tw-menu tl">${L.map((e,i)=>`<li class="${e.tag==="Work"||e.work?"work":""}"><span class="tl-date">${esc(e.date)}</span><span class="tl-node" aria-hidden="true"></span><button data-i="${i}"><span class="no">No.${num(i)}</span><span class="t">${esc(e.title)}</span><span class="m"><em>${esc(e.tag)}</em><span>${esc(e.date)}</span></span>${thumb(e.media)}</button></li>`).join("")}</ol>
       <p class="tw-foot">— start of the journey —</p>
     </main>
     <dialog class="tw-pop" id="pop" aria-labelledby="popT"><div class="tw-sheet">
