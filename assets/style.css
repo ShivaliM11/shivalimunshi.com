@@ -376,21 +376,13 @@ button:disabled{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.
 .tv-led{position:absolute;right:clamp(18px,2.6vw,34px);bottom:clamp(10px,1.4vw,18px);width:8px;height:8px;border-radius:50%;background:#FF6A2B;box-shadow:0 0 8px #FF6A2B,0 0 2px #fff inset;animation:blink 2.4s steps(2) infinite}
 .typed{font-size:clamp(48px,8.6vw,150px)}
 body::after{z-index:1}
-/* remote-control keys */
+/* menu buttons sit in a row above the TV */
 .menu{flex-direction:row;width:auto;gap:14px}
-.menu .gbx{border-radius:16px;border:1px solid #000;background:linear-gradient(#3C3C47,#1D1D24 60%,#17171C);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -3px 0 rgba(0,0,0,.45),0 4px 0 #050507,0 10px 16px rgba(0,0,0,.5);transition:transform .08s,box-shadow .08s}
-.menu .gbx:hover,.menu .gbx:focus-visible{background:linear-gradient(#46464F,#23232B 60%,#1B1B21);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -3px 0 rgba(0,0,0,.45),0 0 0 2px #FF6A2B,0 4px 0 #050507,0 0 18px rgba(255,106,43,.45)}
-.menu .gbx:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 1px 0 #050507,0 3px 6px rgba(0,0,0,.5)}
-.menu .gbx .k{border-radius:50%;border:1px solid #000;box-shadow:inset 0 -2px 0 rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.5)}
-.menu .gbx-row .gbx{border-radius:999px}
-.menu .gbx.sm.icon{width:48px;height:48px;border-radius:50%}
 @media (max-width:760px){
   .menu{flex-direction:row;display:grid;grid-template-columns:1fr 1fr}
   .tv{left:10px;right:10px;top:calc(var(--top) + 76px);bottom:calc(var(--bot) + 76px);padding:10px 10px 26px;border-radius:22px}
   .typed{font-size:clamp(44px,17vw,88px)}
   .hero{padding:0 8px}
-  .menu .gbx.sm.icon{width:46px;height:46px}
 }
 @media (max-height:500px){.tv{top:calc(var(--top) + 76px);bottom:calc(var(--bot) + 74px)}.typed{font-size:min(7vw,15vh)}.menu{top:calc(var(--top) + 10px)}.menu .gbx{padding:8px 12px}.menu .gbx-row{bottom:calc(var(--bot) + 12px)}.menu .gbx.sm.icon{width:44px;height:44px}}
 @media (prefers-reduced-motion:reduce){.tv-led{animation:none}}
