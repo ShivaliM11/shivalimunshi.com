@@ -163,28 +163,31 @@ PAGES.mytake = (app) => {
   return startMosaic();
 };
 
-/* ===== My Take: pixel mosaic background (purple to pink to orange tiles) ===== */
+/* ===== My Take: drifting pixel clouds on dark plum ===== */
 function startMosaic(){
   const cv=$("#mtbg"), ctx=cv.getContext("2d"), reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const STOPS=[[0,[20,6,44]],[.28,[52,16,102]],[.5,[104,38,190]],[.68,[150,52,206]],[.82,[222,72,160]],[.93,[244,96,96]],[1,[255,168,28]]];
-  const col=v=>{ v=Math.max(0,Math.min(1,v)); let k=1; while(k<STOPS.length-1&&STOPS[k][0]<v) k++;
-    const [a,ca]=STOPS[k-1],[b,cb]=STOPS[k], t=(v-a)/(b-a||1); return ca.map((c,i)=>Math.round(c+(cb[i]-c)*t)); };
+  const SHADES=["#3B0E47","#4A1659","#5B2170","#6E2C88","#8240A6"];
+  // small value-noise helper (no libraries)
+  const PERM=Array.from({length:512},(_,i)=>i<256?(Math.random()*256)|0:0); for(let i=0;i<256;i++) PERM[i+256]=PERM[i];
+  const h=(x,y)=>PERM[(PERM[x&255]+y)&511]/255, sm=t=>t*t*(3-2*t);
+  const noise=(x,y)=>{ const xi=Math.floor(x), yi=Math.floor(y), xf=sm(x-xi), yf=sm(y-yi);
+    const a=h(xi,yi), b=h(xi+1,yi), c=h(xi,yi+1), d=h(xi+1,yi+1); return a+(b-a)*xf+(c-a)*yf+(a-b-c+d)*xf*yf; };
   let W,H,S,cols,rows,jit=[],raf,alive=true,last=0;
   function size(){ const d=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight; cv.width=W*d; cv.height=H*d; ctx.setTransform(d,0,0,d,0,0);
-    S=W<760?14:18; cols=Math.ceil(W/S)+1; rows=Math.ceil(H/S)+1; jit=Array.from({length:cols*rows},()=>Math.random()*.08-.04); draw(performance.now()); }
+    S=W<760?8:10; cols=Math.ceil(W/S)+1; rows=Math.ceil(H/S)+1; jit=Array.from({length:cols*rows},()=>Math.random()*.12-.06); draw(performance.now()); }
   function draw(now){
-    const t=now/9000;
-    ctx.fillStyle="#0E0420"; ctx.fillRect(0,0,W,H);
+    const off=now/1000*.9; // clouds drift slowly to the right
     for(let y=0;y<rows;y++) for(let x=0;x<cols;x++){
-      const u=x/cols, v=y/rows;
-      // smooth drifting clouds, brighter and warmer toward the bottom-right corner
-      const n=.45*Math.sin(u*5.2+t*1.3)+.35*Math.sin(v*4.4-t)+.25*Math.sin((u+v)*7.5+t*.8)+.15*Math.sin(u*13-v*9+t*1.7);
-      const f=.04+1.08*Math.pow(u*.55+v*.45,1.15)+.16*n+jit[y*cols+x];
-      const [r,g,b]=col(f);
-      ctx.fillStyle=`rgb(${r},${g},${b})`; ctx.fillRect(x*S,y*S,S-1,S-1);
+      const nx=(x-off)/18, ny=y/5.5;   // stretched wide, like long streaky clouds
+      let f=noise(nx,ny)*.65+noise(nx*2.3+7,ny*2.3+3)*.35+jit[y*cols+x];
+      const lvl=f<.52?0:f<.6?1:f<.67?2:f<.74?3:4;
+      ctx.fillStyle=SHADES[lvl]; ctx.fillRect(x*S,y*S,S,S);
     }
+    ctx.fillStyle="rgba(255,255,255,.045)";
+    for(let x=0;x<cols;x+=2) ctx.fillRect(x*S,0,1,H);
+    for(let y=0;y<rows;y+=2) ctx.fillRect(0,y*S,W,1);
   }
-  function frame(now){ if(!alive) return; if(now-last>120){ draw(now); last=now; } raf=requestAnimationFrame(frame); }
+  function frame(now){ if(!alive) return; if(now-last>110){ draw(now); last=now; } raf=requestAnimationFrame(frame); }
   size(); addEventListener("resize",size);
   if(!reduce) raf=requestAnimationFrame(frame);
   return ()=>{ alive=false; cancelAnimationFrame(raf); removeEventListener("resize",size); };
@@ -254,11 +257,11 @@ function startPlexus(){
   let W,H,P,GW,GH,low,g,img,pts=[],sig=[],raf,alive=true,px=0,py=0,tx=0,ty=0,tick=0;
   function size(){
     const d=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight; cv.width=W*d; cv.height=H*d; ctx.setTransform(d,0,0,d,0,0); ctx.imageSmoothingEnabled=false;
-    P=W<760?3:4; GW=Math.ceil(W/P); GH=Math.ceil(H/P);
+    P=2; GW=Math.ceil(W/P); GH=Math.ceil(H/P);
     low=document.createElement("canvas"); low.width=GW; low.height=GH; g=low.getContext("2d");
     img=g.createImageData(GW,GH);
     const n=Math.round(Math.min(170,W*H/8500));
-    pts=Array.from({length:n},()=>{ const z=Math.random(); return {x:Math.random()*GW,y:Math.random()*GH,z,vx:(Math.random()-.5)*.08*(.4+z),vy:(Math.random()-.5)*.08*(.4+z),o:Math.random()<.1}; });
+    pts=Array.from({length:n},()=>{ const z=Math.random(); return {x:Math.random()*GW,y:Math.random()*GH,z,vx:(Math.random()-.5)*.16*(.4+z),vy:(Math.random()-.5)*.16*(.4+z),o:Math.random()<.1}; });
     pts.sort((a,b)=>a.z-b.z); sig=[];
   }
   // write one pixel into the low-res buffer (max-blend so overlaps stay bright)
@@ -274,21 +277,21 @@ function startPlexus(){
     if(!alive) return; tick++;
     px+=(tx-px)*.04; py+=(ty-py)*.04;
     img.data.fill(0);
-    const Q=pts.map(p=>{ if(!reduce){ p.x+=p.vx; p.y+=p.vy; if(p.x<-10) p.x=GW+10; if(p.x>GW+10) p.x=-10; if(p.y<-10) p.y=GH+10; if(p.y>GH+10) p.y=-10; }
-      const s=(5+p.z*15); return {x:Math.round(p.x-px*s),y:Math.round(p.y-py*s),z:p.z,o:p.o}; });
+    const Q=pts.map(p=>{ if(!reduce){ p.x+=p.vx; p.y+=p.vy; if(p.x<-20) p.x=GW+20; if(p.x>GW+20) p.x=-20; if(p.y<-20) p.y=GH+20; if(p.y>GH+20) p.y=-20; }
+      const s=(10+p.z*30); return {x:Math.round(p.x-px*s),y:Math.round(p.y-py*s),z:p.z,o:p.o}; });
     const edges=[];
     for(let i=0;i<Q.length;i++){ const a=Q[i];
       for(let k=i+1;k<Q.length;k++){ const b=Q[k]; if(Math.abs(a.z-b.z)>.35) continue;
-        const d=Math.hypot(a.x-b.x,a.y-b.y), Lm=(26+((a.z+b.z)/2)*26); if(d<Lm){
-          const z=(a.z+b.z)/2, al=(1-d/Lm)*(.22+z*.62);
+        const d=Math.hypot(a.x-b.x,a.y-b.y), Lm=(52+((a.z+b.z)/2)*52); if(d<Lm){
+          const z=(a.z+b.z)/2, al=(1-d/Lm)*(.14+z*.5);
           if(a.o||b.o) line(a.x,a.y,b.x,b.y,255,120,60,al); else line(a.x,a.y,b.x,b.y,235,235,240,al);
           edges.push([i,k]); } } }
-    for(const p of Q){ const s=p.z>.75?2:p.z>.4?1:0, al=.25+p.z*.75, c=p.o?[255,130,70]:[255,255,255];
+    for(const p of Q){ const s=p.z>.7?1:0, al=.25+p.z*.7, c=p.o?[255,130,70]:[255,255,255];
       for(let dy=0;dy<=s;dy++) for(let dx=0;dx<=s;dx++) put(p.x+dx-(s>>1),p.y+dy-(s>>1),c[0],c[1],c[2],al); }
     // orange signals hopping along the network
     if(!reduce && edges.length && sig.length<6 && Math.random()<.05){ const [i,k]=edges[(Math.random()*edges.length)|0]; sig.push({i,k,t:0}); }
-    sig=sig.filter(s=>{ const a=Q[s.i], b=Q[s.k]; if(!a||!b) return false; s.t+=.035; if(s.t>1) return false;
-      for(let m=0;m<3;m++){ const [x,y]=pointOn(a.x,a.y,b.x,b.y,Math.max(0,s.t-m*.03)); put(x,y,255,106-m*20,43,1-m*.3); }
+    sig=sig.filter(s=>{ const a=Q[s.i], b=Q[s.k]; if(!a||!b) return false; s.t+=.02; if(s.t>1) return false;
+      for(let m=0;m<3;m++){ const [x,y]=pointOn(a.x,a.y,b.x,b.y,Math.max(0,s.t-m*.015)); put(x,y,255,106-m*20,43,1-m*.3); }
       return true; });
     g.putImageData(img,0,0);
     ctx.clearRect(0,0,W,H); ctx.drawImage(low,0,0,GW*P,GH*P);
