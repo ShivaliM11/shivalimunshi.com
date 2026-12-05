@@ -248,31 +248,50 @@ PAGES.log = (app) => {
   return startPlexus();
 };
 
-/* ===== Journey Log: 3D plexus network background ===== */
+/* ===== Journey Log: pixel constellation network ===== */
 function startPlexus(){
   const cv=$("#plex"), ctx=cv.getContext("2d"), reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let W,H,pts=[],raf,alive=true,px=0,py=0,tx=0,ty=0;
-  function size(){ const d=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight; cv.width=W*d; cv.height=H*d; ctx.setTransform(d,0,0,d,0,0);
-    const n=Math.round(Math.min(170,W*H/9000));
-    pts=Array.from({length:n},()=>{ const z=Math.random(); return {x:Math.random()*W,y:Math.random()*H,z,vx:(Math.random()-.5)*.25*(.4+z),vy:(Math.random()-.5)*.25*(.4+z),o:Math.random()<.12}; });
-    pts.sort((a,b)=>a.z-b.z); }
+  let W,H,P,GW,GH,low,g,img,pts=[],sig=[],raf,alive=true,px=0,py=0,tx=0,ty=0,tick=0;
+  function size(){
+    const d=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight; cv.width=W*d; cv.height=H*d; ctx.setTransform(d,0,0,d,0,0); ctx.imageSmoothingEnabled=false;
+    P=W<760?3:4; GW=Math.ceil(W/P); GH=Math.ceil(H/P);
+    low=document.createElement("canvas"); low.width=GW; low.height=GH; g=low.getContext("2d");
+    img=g.createImageData(GW,GH);
+    const n=Math.round(Math.min(170,W*H/8500));
+    pts=Array.from({length:n},()=>{ const z=Math.random(); return {x:Math.random()*GW,y:Math.random()*GH,z,vx:(Math.random()-.5)*.08*(.4+z),vy:(Math.random()-.5)*.08*(.4+z),o:Math.random()<.1}; });
+    pts.sort((a,b)=>a.z-b.z); sig=[];
+  }
+  // write one pixel into the low-res buffer (max-blend so overlaps stay bright)
+  function put(x,y,r,gg,b,a){ if(x<0||y<0||x>=GW||y>=GH) return; const i=(y*GW+x)*4, d=img.data;
+    d[i]=Math.max(d[i],r*a)|0; d[i+1]=Math.max(d[i+1],gg*a)|0; d[i+2]=Math.max(d[i+2],b*a)|0; d[i+3]=255; }
+  function line(x0,y0,x1,y1,r,gg,b,a){ // stepped Bresenham line
+    let dx=Math.abs(x1-x0), sx=x0<x1?1:-1, dy=-Math.abs(y1-y0), sy=y0<y1?1:-1, e=dx+dy;
+    for(;;){ put(x0,y0,r,gg,b,a); if(x0===x1&&y0===y1) break; const e2=2*e; if(e2>=dy){ e+=dy; x0+=sx; } if(e2<=dx){ e+=dx; y0+=sy; } } }
+  function pointOn(x0,y0,x1,y1,t){ return [Math.round(x0+(x1-x0)*t), Math.round(y0+(y1-y0)*t)]; }
   size(); addEventListener("resize",size);
   const mv=e=>{ tx=(e.clientX/W-.5); ty=(e.clientY/H-.5); }; addEventListener("pointermove",mv);
   function frame(){
-    if(!alive) return;
+    if(!alive) return; tick++;
     px+=(tx-px)*.04; py+=(ty-py)*.04;
-    ctx.clearRect(0,0,W,H);
-    const P=pts.map(p=>{ if(!reduce){ p.x+=p.vx; p.y+=p.vy; if(p.x<-40) p.x=W+40; if(p.x>W+40) p.x=-40; if(p.y<-40) p.y=H+40; if(p.y>H+40) p.y=-40; }
-      const s=20+p.z*60; return {x:p.x-px*s,y:p.y-py*s,z:p.z,o:p.o}; });
-    for(let i=0;i<P.length;i++){ const a=P[i];
-      for(let k=i+1;k<P.length;k++){ const b=P[k]; if(Math.abs(a.z-b.z)>.35) continue;
-        const d=Math.hypot(a.x-b.x,a.y-b.y), L=90+((a.z+b.z)/2)*90; if(d<L){
-          const z=(a.z+b.z)/2, al=(1-d/L)*(.08+z*.55);
-          ctx.strokeStyle=(a.o||b.o)?`rgba(255,120,60,${al})`:`rgba(235,235,240,${al})`; ctx.lineWidth=.5+z*.9;
-          ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); } } }
-    for(const p of P){ const r=.8+p.z*3.2, al=.18+p.z*.82;
-      if(p.z>.75){ ctx.fillStyle=p.o?`rgba(255,106,43,${al*.25})`:`rgba(255,255,255,${al*.18})`; ctx.beginPath(); ctx.arc(p.x,p.y,r*3,0,7); ctx.fill(); }
-      ctx.fillStyle=p.o?`rgba(255,130,70,${al})`:`rgba(255,255,255,${al})`; ctx.beginPath(); ctx.arc(p.x,p.y,r,0,7); ctx.fill(); }
+    img.data.fill(0);
+    const Q=pts.map(p=>{ if(!reduce){ p.x+=p.vx; p.y+=p.vy; if(p.x<-10) p.x=GW+10; if(p.x>GW+10) p.x=-10; if(p.y<-10) p.y=GH+10; if(p.y>GH+10) p.y=-10; }
+      const s=(5+p.z*15); return {x:Math.round(p.x-px*s),y:Math.round(p.y-py*s),z:p.z,o:p.o}; });
+    const edges=[];
+    for(let i=0;i<Q.length;i++){ const a=Q[i];
+      for(let k=i+1;k<Q.length;k++){ const b=Q[k]; if(Math.abs(a.z-b.z)>.35) continue;
+        const d=Math.hypot(a.x-b.x,a.y-b.y), Lm=(26+((a.z+b.z)/2)*26); if(d<Lm){
+          const z=(a.z+b.z)/2, al=(1-d/Lm)*(.22+z*.62);
+          if(a.o||b.o) line(a.x,a.y,b.x,b.y,255,120,60,al); else line(a.x,a.y,b.x,b.y,235,235,240,al);
+          edges.push([i,k]); } } }
+    for(const p of Q){ const s=p.z>.75?2:p.z>.4?1:0, al=.25+p.z*.75, c=p.o?[255,130,70]:[255,255,255];
+      for(let dy=0;dy<=s;dy++) for(let dx=0;dx<=s;dx++) put(p.x+dx-(s>>1),p.y+dy-(s>>1),c[0],c[1],c[2],al); }
+    // orange signals hopping along the network
+    if(!reduce && edges.length && sig.length<6 && Math.random()<.05){ const [i,k]=edges[(Math.random()*edges.length)|0]; sig.push({i,k,t:0}); }
+    sig=sig.filter(s=>{ const a=Q[s.i], b=Q[s.k]; if(!a||!b) return false; s.t+=.035; if(s.t>1) return false;
+      for(let m=0;m<3;m++){ const [x,y]=pointOn(a.x,a.y,b.x,b.y,Math.max(0,s.t-m*.03)); put(x,y,255,106-m*20,43,1-m*.3); }
+      return true; });
+    g.putImageData(img,0,0);
+    ctx.clearRect(0,0,W,H); ctx.drawImage(low,0,0,GW*P,GH*P);
     raf=requestAnimationFrame(frame);
   }
   raf=requestAnimationFrame(frame);
