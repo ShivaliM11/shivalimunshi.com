@@ -88,10 +88,11 @@ PAGES.home = (app) => {
     <dialog class="tw-pop about" id="about" aria-labelledby="aboutT"><div class="tw-sheet">
       <div class="tw-bar"><span></span><span>about_me.txt</span><button id="aboutX" aria-label="Close">×</button></div>
       <div class="tw-body">
+        <figure class="me-pic"><img src="${ROOT}assets/media/me.jpg" alt="Shivali Munshi" onerror="this.parentNode.remove()"></figure>
         <div class="kicker">SHIVALI MUNSHI</div>
         <h2 id="aboutT">Hi, I'm Shivali.</h2>
-        <p>I'm a Computer Engineering student at Penn State, graduating early in May 2027. I like working where hardware meets software: chips, embedded systems and robots that sense the world and react to it.</p>
-        <p>Right now I'm a research intern in Microchip &amp; Embedded Systems, designing an 8-bit RISC datapath for a 50,000-transistor chip headed to fabrication. Before that I built a crop-counting, line-following robot for the ASABE Robotics Competition, and automated P&amp;ID data extraction at Technip Energies in Abu Dhabi.</p>
+        <p>I'm a Computer Engineering student at Penn State, graduating early in May 2027. I like working where hardware meets software: chips, embedded systems and robots that sense the world.</p>
+        <p>Right now I'm building an 8-bit RISC microprocessor chip, headed for fabrication.</p>
         <p>Outside the lab I draw and paint, and I'm always open to internships, research and collaborations.</p>
         <dl class="about-stats">
           <div><dt>Base</dt><dd>State College, PA</dd></div>
