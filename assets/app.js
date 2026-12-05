@@ -411,7 +411,7 @@ function startHero(){
   const hud=()=>{};
   function type(){ clearTimeout(timer); i=0; el.textContent=""; hud(false);
     if(reduce){ el.innerHTML=esc(NAME).replace(/\.$/,'<span class="dot">.</span>'); return hud(true); }
-    const step=()=>{ ++i; el.innerHTML=esc(NAME.slice(0,i)).replace(/\.$/,'<span class="dot">.</span>');
+    const step=()=>{ ++i; if(NAME[i-1]!==" ") SFX.key(); el.innerHTML=esc(NAME.slice(0,i)).replace(/\.$/,'<span class="dot">.</span>');
       if(i<NAME.length) timer=setTimeout(step, NAME[i-1]===" "?160:70+Math.random()*60); else hud(true); };
     timer=setTimeout(step,400); }
   type();
@@ -441,7 +441,7 @@ function typeTitles(){
     const T=el.dataset.type, fmt=s=>esc(s).replace(/\.$/,'<span class="dot">.</span>')+'<span class="caret" aria-hidden="true"></span>';
     if(reduce){ el.innerHTML=fmt(T); return; }
     let i=0; el.innerHTML=fmt("");
-    const step=()=>{ el.innerHTML=fmt(T.slice(0,++i)); if(i<T.length) setTimeout(step,T[i-1]===" "?150:65+Math.random()*55); };
+    const step=()=>{ el.innerHTML=fmt(T.slice(0,++i)); if(T[i-1]!==" ") SFX.key(); if(i<T.length) setTimeout(step,T[i-1]===" "?150:65+Math.random()*55); };
     setTimeout(step,250);
   });
 }
@@ -473,11 +473,25 @@ const SFX=(()=>{
     const g2=c.createGain(); g2.gain.setValueAtTime(.18,t); g2.gain.exponentialRampToValueAtTime(.001,t+.05);
     o.connect(lp).connect(g2).connect(c.destination); o.start(t); o.stop(t+.06);
   }
+  // softer, quicker tick for typed-out text
+  function key(){
+    if(!on) return; const c=init(); if(!c) return;
+    if(c.state==="suspended"){ c.resume().catch(()=>{}); if(c.state==="suspended") return; }
+    const t=c.currentTime, v=.9+Math.random()*.25;
+    const n=c.createBufferSource(); n.buffer=noise; n.playbackRate.value=v*1.2;
+    const bp=c.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=3200*v; bp.Q.value=1.6;
+    const g=c.createGain(); g.gain.setValueAtTime(.32,t); g.gain.exponentialRampToValueAtTime(.001,t+.03);
+    n.connect(bp).connect(g).connect(c.destination); n.start(t); n.stop(t+.035);
+    const o=c.createOscillator(); o.type="square"; o.frequency.setValueAtTime(240*v,t); o.frequency.exponentialRampToValueAtTime(90,t+.025);
+    const lp=c.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=1100;
+    const g2=c.createGain(); g2.gain.setValueAtTime(.09,t); g2.gain.exponentialRampToValueAtTime(.001,t+.03);
+    o.connect(lp).connect(g2).connect(c.destination); o.start(t); o.stop(t+.035);
+  }
   function set(v){ on=v; try{ localStorage.setItem("sfx",v?"on":"off"); }catch(_){} document.querySelectorAll(".sfx").forEach(b=>{ b.setAttribute("aria-pressed",v); b.textContent=v?"♪ SFX ON":"♪ SFX OFF"; }); }
   const CLICKABLE='a,button,[role=button],summary,.gbx,.chip,.soc';
   document.addEventListener("pointerdown",e=>{ if(e.button===0 && e.target.closest(CLICKABLE)) click(); });
   document.addEventListener("keydown",e=>{ if(e.repeat) return; if(/^[1-3]$/.test(e.key)||((e.key==="Enter"||e.key===" ")&&e.target.closest(CLICKABLE))) click(); });
-  return { click, set, get on(){ return on; } };
+  return { click, key, set, get on(){ return on; } };
 })();
 function sfxButton(){ const b=document.createElement("button"); b.className="sfx"; b.type="button"; b.setAttribute("aria-pressed",SFX.on); b.textContent=SFX.on?"♪ SFX ON":"♪ SFX OFF"; b.onclick=()=>{ SFX.set(!SFX.on); if(SFX.on) SFX.click(); }; return b; }
 
