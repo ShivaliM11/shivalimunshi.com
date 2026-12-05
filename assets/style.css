@@ -85,11 +85,11 @@ a{color:inherit}
   .typed{white-space:normal}
 }
 .menu{position:fixed;top:calc(var(--top) + 18px);right:18px;z-index:5;width:250px;display:flex;flex-direction:column;gap:12px}
-.gbx{all:unset;box-sizing:border-box;position:relative;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 14px;background:linear-gradient(#1A2042,#10142C);color:#E9E3D3;border:2px solid #0A0C16;box-shadow:inset 0 0 0 2px #3A4A86,inset 0 -5px 0 rgba(0,0,0,.35),0 0 0 2px rgba(255,106,43,.45),0 5px 0 #05060E;transition:transform .08s,box-shadow .08s,background .15s}
+.gbx{all:unset;box-sizing:border-box;position:relative;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 14px;background:linear-gradient(#141417,#060608);color:#E9E3D3;border:2px solid #000;box-shadow:inset 0 0 0 2px #34343C,inset 0 -5px 0 rgba(0,0,0,.35),0 0 0 2px rgba(255,106,43,.45),0 5px 0 #05060E;transition:transform .08s,box-shadow .08s,background .15s}
 .gbx .k{flex:none;width:28px;height:28px;display:grid;place-items:center;font-family:var(--pixel);font-size:14px;color:#10142C;background:#FFC857;border:2px solid #0A0C16;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
 .gbx .lbl{font-family:var(--pixel);font-size:16px;line-height:1.1;letter-spacing:.03em}
-.gbx small{display:block;font-family:var(--sans);font-size:12px;letter-spacing:0;color:#9FB0CC;margin-top:4px}
-.gbx:hover,.gbx:focus-visible{background:linear-gradient(#24306A,#161D44);box-shadow:inset 0 0 0 2px #FF6A2B,inset 0 -5px 0 rgba(0,0,0,.35),0 0 0 2px #FF6A2B,0 0 18px rgba(255,106,43,.45),0 5px 0 #05060E}
+.gbx small{display:block;font-family:var(--sans);font-size:12px;letter-spacing:0;color:#A3A3AD;margin-top:4px}
+.gbx:hover,.gbx:focus-visible{background:linear-gradient(#1E1E23,#0C0C0F);box-shadow:inset 0 0 0 2px #FF6A2B,inset 0 -5px 0 rgba(0,0,0,.35),0 0 0 2px #FF6A2B,0 0 18px rgba(255,106,43,.45),0 5px 0 #05060E}
 .gbx:hover::before,.gbx:focus-visible::before{content:"▶";position:absolute;left:-22px;top:50%;margin-top:-10px;color:#FF6A2B;font-size:16px;text-shadow:0 0 6px rgba(255,106,43,.8);animation:blink 1s steps(2) infinite}
 .gbx:active{box-shadow:inset 0 0 0 2px #FF6A2B,0 0 0 2px #FF6A2B,0 1px 0 #05060E}
 .gbx:focus-visible{outline:none}
