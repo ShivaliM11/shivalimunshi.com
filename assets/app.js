@@ -6,11 +6,11 @@ const SITE = {
      Separate paragraphs with "\n\n". These are samples: replace them! */
   takes: [
     { date:"Dec 2026", title:".....",
-      text:"Hi! This is My Take, the part of my site where I just talk.\n\nJourney Log is the tidy version of my story. This is the messy one: opinions, half-finished thoughts, things I learned the hard way.\n\nUse the arrows to flip between posts. Press Esc to leave." },
+      text:"..... work in progress :)" },
     { date:"Jul 2026", title:".....",
-      text:"Our line follower kept seeing crop stalks that weren't there.\n\nTurns out the IR sensors were picking up noise every time the motors kicked in. The fix was not smarter vision. It was a debounce filter and some patience.\n\nLesson: before you blame the algorithm, check the wiring." },
+      text:"..... work in progress :)" },
     { date:"Jun 2026", title:".....",
-      text:"A finished breadboard circuit is a little sculpture. Colored wires, careful bends, LEDs blinking on cue.\n\nI will die on this hill." }
+      text:"..... work in progress :)" }
   ],
   /* Journey log, newest first. Add a picture or video to any entry with media:
        media:{ type:"image", src:"assets/media/chip.jpg", alt:"what the photo shows" }
@@ -19,28 +19,28 @@ const SITE = {
      An entry without media shows an empty "add media" frame. */
   log: [
     { date:"Present", tag:"Work in progress", work:true, title:".....",
-      body:["PSU College of Engineering.", "Using VLSI CAD tools to design, implement, and analyze an 8-bit RISC microprocessor datapath comprising an 8-bit 4-to-1 multiplexer, dual-port RAM, and an adder/subtractor circuit.", "Expected result: a 50,000-transistor chip integrating multilevel logic design and CMOS implementation techniques, to be sent for fabrication."] },
+      body:["..... work in progress :)"] },
     { date:"Sep 2026", tag:"Intro", title:".....",
-      body:["Welcome to my corner of the internet. This is where I'll log what I'm building, breaking and painting.","Expect chips, robots, circuits and a lot of sketchbook pages."] },
+      body:["..... work in progress :)"] },
     { date:"Ongoing", tag:"Work in progress", title:".....",
-      body:["My current research: VHDL, logic optimization and test generation, working toward a CMOS chip that actually gets fabricated."] },
+      body:["..... work in progress :)"] },
     { date:"May – Jul 2026", tag:"Work", title:".....",
       media:{ type:"video", src:"assets/media/robot-demo.mp4", poster:"assets/media/robot-poster.jpg" },
       body:["PSU College of Engineering.", "Built a line-following robot in C on RPi4, driving GPIO-controlled motors and LED indicators from real-time IR sensor feedback to autonomously track crop rows for the ASABE Robotics Competition.", "Designed an image processing pipeline that converts raw RGB camera input into an 8x8 pixel image via greyscale and binary thresholding to detect crop stalks using a LiDAR sensor.", "Built a confirmation/debounce algorithm to filter sensor noise, reliably classifying single stalk, double stalk, or empty ground for automated crop counting across a field."] },
     { date:"Jul 2026", tag:"Robotics", title:".....",
-      body:["For ASABE Robotics we built a line-following car in C that tracks crop rows and counts stalks.","The camera frame gets squashed to 8×8 pixels and thresholded to black and white. That's enough to tell one stalk from two, once a debounce filter stops the IR noise from lying to you."] },
+      body:["..... work in progress :)"] },
     { date:"2026", tag:"Robotics", title:".....",
-      body:["The second half of our ASABE robot: a LiDAR perception system in C that picks plants out of the point cloud, so the car knows what it's driving past and not just where the line is.","Code is on my GitHub under Lidar_Detection."] },
+      body:["..... work in progress :)"] },
     { date:"2026", tag:"Computer vision", title:".....",
-      body:["A real-time detector that watches your eyes. Eye Aspect Ratio from facial landmarks tells it when they've been closed too long.","The alarm escalates in three stages and won't stop until you dismiss it by hand, so you have to actually be awake."] },
+      body:["..... work in progress :)"] },
     { date:"Apr 2026", tag:"Cloud", title:".....",
-      body:["Built a custom LLM chatbot for the AWS Cloud Architecture certification, using spec-driven, agentic development."] },
+      body:["..... work in progress :)"] },
     { date:"Dec 2025", tag:"Circuits", title:".....",
-      body:["Baxandall tone control, a mixer mode, comparators and a 4-level LED volume meter, simulated in Multisim and then built on a breadboard.","Picking 1% resistors to hold the output between 0.5 and 1 V was the unglamorous part that made it work."] },
+      body:["..... work in progress :)"] },
     { date:"May – Aug 2025", tag:"Work", title:".....",
-      body:["Technip Energies, Abu Dhabi.", "Developed an automated Python tool to extract tag numbers from hundreds of P&ID documents into an Excel database.", "Streamlined asset tracking, cutting weekly data processing from hours to minutes and reducing manual entry errors by 18%.", "Collaborated with cross-disciplinary engineering teams, data analysts, and the client to streamline documentation workflows across multiple project portfolios.", "Participated in cross-departmental workshops to identify bottlenecks in existing data management workflows."] },
+      body:["..... work in progress :)"] },
     { date:"Aug 2025", tag:"Internship", title:".....",
-      body:["At Technip Energies I wrote a Python tool that reads tag numbers off hundreds of piping and instrumentation diagrams and drops them into Excel.","Hours of weekly work became minutes, and manual errors fell by 18%."] }
+      body:["..... work in progress :)"] }
   ]
 };
 
