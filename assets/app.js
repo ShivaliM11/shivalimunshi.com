@@ -1,67 +1,7 @@
 /* =====================================================================
-   YOUR CONTENT. Edit these lists to add projects, art and log entries.
+   YOUR CONTENT. Edit these lists to add log entries and My Take posts.
    ===================================================================== */
 const SITE = {
-  name: "Shivali Munshi",
-  tagline: "Computer engineering at Penn State. Chips and robots by day, sketchbooks by night.",
-  links: [
-    { label:"Email", url:"mailto:smm9020@psu.edu" },
-    { label:"Email", url:"mailto:shivalim1973@gmail.com" },
-    { label:"LinkedIn", url:"https://www.linkedin.com/in/shivali-munshi" },
-    { label:"GitHub", url:"https://github.com/ShivaliM11" }
-  ],
-  projects: [
-    { code:"DD-01", status:"In progress", when:"2026", title:"Drowsy driver detection",
-      points:["Python/OpenCV detector that tracks facial landmarks and Eye Aspect Ratio to catch eye closure",
-              "Three-stage LED and buzzer alarm on a Raspberry Pi 4 that has to be dismissed by hand"],
-      tags:["Python","OpenCV","Raspberry Pi 4"] },
-    { code:"RC-02", status:"ASABE Robotics", when:"May – Jul 2026", title:"Crop-counting line follower",
-      points:["Line-following car in C on a Raspberry Pi 4, steered by live IR sensor feedback",
-              "Camera frames shrunk to an 8×8 black-and-white image to spot crop stalks",
-              "Debounce filter that tells single stalk, double stalk and empty ground apart"],
-      tags:["C","Raspberry Pi 4","IR sensors","Image processing"], repo:"https://github.com/ShivaliM11/RoboCar_LineFollowing" },
-    { code:"LD-03", status:"ASABE Robotics", when:"2026", title:"LiDAR plant detection",
-      points:["LiDAR-based plant detection and perception system for the 2026 ASABE Student Robotics Competition",
-              "Written in C to run on the robot alongside the line-following stack"],
-      tags:["C","LiDAR","Perception"], repo:"https://github.com/ShivaliM11/Lidar_Detection" },
-    { code:"VL-04", status:"Research", when:"Now", title:"A 50,000-transistor chip",
-      points:["VHDL circuit analysis, optimization and test generation for VLSI systems",
-              "Multilevel logic with CMOS/nMOS techniques, headed for fabrication"],
-      tags:["VHDL","VLSI","Cadence"] },
-    { code:"TC-05", status:"Built", when:"Dec 2025", title:"Tone-control karaoke circuit",
-      points:["Baxandall bass/treble network with a mixer mode, simulated in Multisim",
-              "Five-block op-amp breadboard build with a 4-level LED volume meter"],
-      tags:["Multisim","Op-amps","Analog"] },
-    { code:"PT-06", status:"Technip Energies", when:"Summer 2025", title:"P&ID tag extractor",
-      points:["Python tool that pulls tag numbers from hundreds of P&ID drawings into Excel",
-              "Weekly processing went from hours to minutes, with 18% fewer entry errors"],
-      tags:["Python","Excel","Automation"] },
-    { code:"AW-07", status:"Certification", when:"Apr 2026", title:"LLM chatbot on AWS Bedrock",
-      points:["Custom chatbot built with spec-driven, agentic development"],
-      tags:["AWS Bedrock"] }
-  ],
-  experience: [
-    { role:"Research intern", org:"Microchip & Embedded Systems, PSU College of Engineering", when:"Now",
-      text:"Working toward a 50,000-transistor chip design sent out for fabrication." },
-    { role:"Intern, Information & Data Management", org:"Technip Energies, Abu Dhabi", when:"May – Aug 2025",
-      text:"Automated P&ID tag extraction and worked with engineering teams and the client on documentation workflows." },
-    { role:"STEP Scholar", org:"Penn State", when:"Summer 2025",
-      text:"Helped incoming students settle in at University Park." },
-    { role:"B.S. Computer Engineering", org:"The Pennsylvania State University", when:"Expected May 2027", text:"" }
-  ],
-  skills: [
-    { group:"Languages", items:["Python","Java","C","Verilog","MATLAB"] },
-    { group:"Embedded", items:["Raspberry Pi 4","STM32","LiDAR","IR sensors"] },
-    { group:"Circuits", items:["Cadence","NI Multisim","LTSpice","myDAQ"] },
-    { group:"Software", items:["Ubuntu","VMware","AVEVA","Power BI","Git","PyTorch"] }
-  ],
-  courses: ["Electronic Circuit Design","Signals & Systems","Computer Organization & Architecture","Probability & Statistics","Object-Oriented Programming","Operating Systems (C)","Data Structures & Algorithms","VLSI","Computer Vision","Digital Image Processing"],
-  certs: [
-    { what:"Johnson & Johnson Robotics & Controls simulation", when:"In progress" },
-    { what:"AWS Cloud Architecture", when:"Apr 2026" }
-  ],
-
-  /* Journey log, newest first. Drafts based on your projects. Rewrite in your own voice! */
   /* My Take: your posts, newest first.
      Separate paragraphs with "\n\n". These are samples: replace them! */
   takes: [
@@ -107,13 +47,9 @@ const SITE = {
 /* ===================================================================== */
 const BUNDLE = !!window.BUNDLE;
 const ROOT = document.body.dataset.root || "./";
-const IMG = window.IMAGES || { wall: ROOT + "assets/wall.jpg" };
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const href = p => BUNDLE ? "#" + p : ROOT + (p === "home" ? "" : p + "/");
-
-/* ===== Cartoon Shivali (Saturday-morning cartoon style) ===== */
-
 
 /* ===== shared bits ===== */
 function social(){ return `<a class="soc icon" href="https://github.com/ShivaliM11" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a><a class="soc icon" href="https://www.linkedin.com/in/shivali-munshi" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.913 1.637-1.84 3.37-1.84 3.601 0 4.267 2.37 4.267 4.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>`; }
@@ -123,15 +59,6 @@ function bar(page){
     <nav aria-label="Pages">${l("log","Journey log")}${l("mytake","My Take")}${social()}</nav></header>`;
 }
 function wall(kind){ return `<div class="wall game ${kind}" aria-hidden="true"></div>`; }
-function rng(seed){ let s = seed>>>0 || 1; return () => (s = (s*1664525+1013904223)>>>0) / 4294967296; }
-function doodle(seed){
-  const R = rng(seed*9973+7), pals=[["#1B2150","#FF6A2B","#F2E9D8","#7FB7BE"],["#2B2D42","#EF476F","#FFD166","#F7F7F2"],["#1B4332","#95D5B2","#F4A261","#FAF3E0"],["#3D348B","#F7B801","#F18701","#EDEDE9"]];
-  const p = pals[Math.floor(R()*pals.length)];
-  let s = `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="${p[3]}"/>`;
-  for (let i=0;i<5;i++) s += `<circle cx="${R()*200}" cy="${R()*200}" r="${15+R()*55}" fill="${p[i%3]}" opacity="${.55+R()*.4}"/>`;
-  let d = `M${R()*200} ${R()*200}`; for (let i=0;i<6;i++) d += ` Q${R()*200} ${R()*200} ${R()*200} ${R()*200}`;
-  return s + `<path d="${d}" fill="none" stroke="${p[0]}" stroke-width="2.5" stroke-linecap="round"/></svg>`;
-}
 const mobile = () => matchMedia("(max-width:760px)").matches;
 
 /* ===================== PAGES ===================== */
@@ -185,7 +112,6 @@ PAGES.home = (app) => {
   const stop=startHero();
   return ()=>{ removeEventListener("keydown",keys); stop(); };
 };
-
 
 /* ---------- MYTAKE ---------- */
 PAGES.mytake = (app) => {
@@ -259,7 +185,6 @@ PAGES.mytake = (app) => {
   dlg.addEventListener("cancel",e=>{ e.preventDefault(); close(); });
   const h = BUNDLE ? "" : location.hash.slice(1); if(h){ const i=T.findIndex((_,k)=>num(k)===h); if(i>=0) open(i); }
 };
-
 
 /* journey log media */
 const msrc = s => /^(https?:|data:|blob:)/.test(s) ? s : ROOT + s;
@@ -353,7 +278,7 @@ function startPlexus(){
 /* ===================== HOME HERO: typed name on moving blue background ===================== */
 function startHero(){
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const cv=$("#bg"), ctx=cv.getContext("2d"); let W,H,raf,alive=true,layer,traces=[],pulses=[],mouse={x:-999,y:-999},mx=-999,my=-999;
+  const cv=$("#bg"), ctx=cv.getContext("2d"); let W,H,raf,alive=true,layer,traces=[],pulses=[];
   const R=()=>Math.random();
   function size(){
     const d=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight; cv.width=W*d; cv.height=H*d; ctx.setTransform(d,0,0,d,0,0);
@@ -385,7 +310,6 @@ function startHero(){
   function spawn(){ const t=traces[(R()*traces.length)|0], len=Math.hypot(t.x2-t.x1,t.y2-t.y1);
     return {t,len,p:-R()*len,v:(.6+R()*1.6)*(R()<.5?1:-1),l:30+R()*70}; }
   size(); addEventListener("resize",size);
-  const mv=e=>{ mouse.x=e.clientX; mouse.y=e.clientY; }; addEventListener("pointermove",mv);
   function frame(){
     if(!alive) return;
     ctx.drawImage(layer,0,0,W,H);
@@ -402,27 +326,24 @@ function startHero(){
       ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
     });
     ctx.shadowBlur=0;
-    mx+=(mouse.x-mx)*.12; my+=(mouse.y-my)*.12;
     raf=requestAnimationFrame(frame);
   }
   raf=requestAnimationFrame(frame);
   // typing
   const NAME="Shivali Munshi.", el=$("#typed"); let i=0, timer;
-  const hud=()=>{};
-  function type(){ clearTimeout(timer); i=0; el.textContent=""; hud(false);
-    if(reduce){ el.innerHTML=esc(NAME).replace(/\.$/,'<span class="dot">.</span>'); return hud(true); }
+  function type(){ clearTimeout(timer); i=0; el.textContent="";
+    if(reduce){ el.innerHTML=esc(NAME).replace(/\.$/,'<span class="dot">.</span>'); return; }
     const step=()=>{ ++i; if(NAME[i-1]!==" ") SFX.key(); el.innerHTML=esc(NAME.slice(0,i)).replace(/\.$/,'<span class="dot">.</span>');
-      if(i<NAME.length) timer=setTimeout(step, NAME[i-1]===" "?160:70+Math.random()*60); else hud(true); };
+      if(i<NAME.length) timer=setTimeout(step, NAME[i-1]===" "?160:70+Math.random()*60); };
     timer=setTimeout(step,400); }
   type();
-  return ()=>{ alive=false; cancelAnimationFrame(raf); clearTimeout(timer); removeEventListener("resize",size); removeEventListener("pointermove",mv); };
+  return ()=>{ alive=false; cancelAnimationFrame(raf); clearTimeout(timer); removeEventListener("resize",size); };
 }
 
-
-/* ===== card hover: cursor light + 3D tilt (like shivalimunshi.com) ===== */
+/* ===== card hover: 3D tilt toward the cursor ===== */
 (function(){
   if(matchMedia("(hover: none)").matches) return;
-  const SEL=".gbx,.tw-menu button,.mt-slots button,.lab .box,.pcard";
+  const SEL=".gbx,.tw-menu button,.mt-slots button";
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.addEventListener("pointermove",e=>{
     const el=e.target.closest(SEL); if(!el) return;
@@ -432,7 +353,6 @@ function startHero(){
   });
   document.addEventListener("pointerout",e=>{ const el=e.target.closest(SEL); if(el && !el.contains(e.relatedTarget)){ el.style.setProperty("--rx","0deg"); el.style.setProperty("--ry","0deg"); el.classList.remove("fx"); } });
 })();
-
 
 /* type page titles in, like the name on the cover */
 function typeTitles(){
@@ -446,10 +366,9 @@ function typeTitles(){
   });
 }
 
-
 /* ===== keyboard-click sound effects (Web Audio, synthesized: no sound files) ===== */
 const SFX=(()=>{
-  let ctx=null, on=true, noise=null;
+  let ctx=null, noise=null;
   function init(){
     if(ctx) return ctx;
     const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null;
@@ -459,7 +378,7 @@ const SFX=(()=>{
     return ctx;
   }
   function click(){
-    if(!on) return; const c=init(); if(!c) return;
+    const c=init(); if(!c) return;
     if(c.state==="suspended") c.resume().catch(()=>{});
     const t=c.currentTime, v=.85+Math.random()*.3;
     // the "tick": filtered noise burst, like a key switch
@@ -475,7 +394,7 @@ const SFX=(()=>{
   }
   // softer, quicker tick for typed-out text
   function key(){
-    if(!on) return; const c=init(); if(!c) return;
+    const c=init(); if(!c) return;
     if(c.state==="suspended"){ c.resume().catch(()=>{}); if(c.state==="suspended") return; }
     const t=c.currentTime, v=.9+Math.random()*.25;
     const n=c.createBufferSource(); n.buffer=noise; n.playbackRate.value=v*1.2;
@@ -487,13 +406,11 @@ const SFX=(()=>{
     const g2=c.createGain(); g2.gain.setValueAtTime(.09,t); g2.gain.exponentialRampToValueAtTime(.001,t+.03);
     o.connect(lp).connect(g2).connect(c.destination); o.start(t); o.stop(t+.035);
   }
-  function set(v){ on=v; try{ localStorage.setItem("sfx",v?"on":"off"); }catch(_){} document.querySelectorAll(".sfx").forEach(b=>{ b.setAttribute("aria-pressed",v); b.textContent=v?"♪ SFX ON":"♪ SFX OFF"; }); }
-  const CLICKABLE='a,button,[role=button],summary,.gbx,.chip,.soc';
+  const CLICKABLE='a,button';
   document.addEventListener("pointerdown",e=>{ if(e.button===0 && e.target.closest(CLICKABLE)) click(); });
   document.addEventListener("keydown",e=>{ if(e.repeat) return; if(/^[1-3]$/.test(e.key)||((e.key==="Enter"||e.key===" ")&&e.target.closest(CLICKABLE))) click(); });
-  return { click, key, set, get on(){ return on; } };
+  return { click, key };
 })();
-function sfxButton(){ const b=document.createElement("button"); b.className="sfx"; b.type="button"; b.setAttribute("aria-pressed",SFX.on); b.textContent=SFX.on?"♪ SFX ON":"♪ SFX OFF"; b.onclick=()=>{ SFX.set(!SFX.on); if(SFX.on) SFX.click(); }; return b; }
 
 /* ===================== BOOT ===================== */
 let cleanup=null;
