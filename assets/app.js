@@ -47,6 +47,7 @@ const SITE = {
 /* ===================================================================== */
 const BUNDLE = !!window.BUNDLE;
 const ROOT = document.body.dataset.root || "./";
+const IMGME = window.ME_IMG || ROOT + "assets/media/me.jpg";
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const href = p => BUNDLE ? "#" + p : ROOT + (p === "home" ? "" : p + "/");
@@ -88,7 +89,7 @@ PAGES.home = (app) => {
     <dialog class="tw-pop about" id="about" aria-labelledby="aboutT"><div class="tw-sheet">
       <div class="tw-bar"><span></span><span>about_me.txt</span><button id="aboutX" aria-label="Close">×</button></div>
       <div class="tw-body">
-        <figure class="me-pic"><img src="${ROOT}assets/media/me.jpg" alt="Shivali Munshi" onerror="this.parentNode.remove()"></figure>
+        <figure class="me-pic"><img src="${IMGME}" alt="Shivali Munshi" onerror="this.parentNode.remove()"></figure>
         <div class="kicker">SHIVALI MUNSHI</div>
         <h2 id="aboutT">Hi, I'm Shivali.</h2>
         <p>I'm a Computer Engineering student at Penn State, graduating early in May 2027. I like working where hardware meets software: chips, embedded systems and robots that sense the world.</p>
