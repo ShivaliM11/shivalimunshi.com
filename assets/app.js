@@ -121,33 +121,7 @@ PAGES.mytake = (app) => {
   const T = SITE.takes, n = T.length, num = i => String(n-i).padStart(2,"0");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   app.innerHTML = `${wall("mytake")}${bar("mytake")}
-    <div class="mt-deco" aria-hidden="true"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="mtBase" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A1A8E"/><stop offset=".55" stop-color="#3A1278"/><stop offset="1" stop-color="#2A0E5E"/></linearGradient>
-        <linearGradient id="mtW1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A43AB4"/><stop offset="1" stop-color="#7A2496"/></linearGradient>
-        <linearGradient id="mtW2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9A2FA8"/><stop offset="1" stop-color="#6E2298"/></linearGradient>
-        <linearGradient id="mtW3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5C1E96"/><stop offset="1" stop-color="#3C1580"/></linearGradient>
-        <pattern id="mtHatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="14" stroke="rgba(255,255,255,.28)" stroke-width="2"/></pattern>
-        <pattern id="mtDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.2" fill="rgba(255,255,255,.55)"/></pattern>
-        <radialGradient id="mtGlow"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="rgba(255,255,255,.7)"/><stop offset="1" stop-color="rgba(255,255,255,0)"/></radialGradient>
-      </defs>
-      <rect width="1600" height="1000" fill="url(#mtBase)"/>
-      <g class="w w3"><path d="M-100 620 C 200 520 380 700 640 610 C 900 520 1020 300 1300 360 C 1500 400 1620 300 1700 260 L1700 1100 L-100 1100 Z" fill="url(#mtW3)" opacity=".9"/></g>
-      <g class="w w1"><path d="M760 -60 C 700 80 820 200 980 220 C 1160 240 1220 360 1380 380 C 1520 400 1600 340 1700 300 L1700 -60 Z" fill="url(#mtW1)"/></g>
-      <g class="w w2"><path d="M-120 520 C 60 470 200 560 300 650 C 420 760 600 720 760 800 C 900 870 960 1000 1000 1100 L-120 1100 Z" fill="url(#mtW2)"/></g>
-      <g class="w w4"><path d="M1100 1100 C 1150 960 1280 900 1420 920 C 1540 940 1620 880 1700 820 L1700 1100 Z" fill="#8A2BA2" opacity=".85"/></g>
-      <circle cx="210" cy="210" r="130" fill="url(#mtHatch)"/>
-      <circle cx="1460" cy="640" r="120" fill="url(#mtHatch)"/>
-      <rect x="30" y="660" width="200" height="200" fill="url(#mtDots)"/>
-      <rect x="1080" y="840" width="260" height="22" fill="url(#mtDots)"/>
-      <rect x="520" y="22" width="260" height="22" fill="url(#mtDots)"/>
-      <g fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2">
-        <path d="M60 120 l14 -24 l14 24 z"/><path d="M1080 940 l16 -28 l16 28 z"/><path d="M1340 80 l12 -20 l12 20 z"/>
-        <rect x="200" y="410" width="18" height="18"/><rect x="880" y="160" width="16" height="16"/>
-        <circle cx="560" cy="700" r="16"/><circle cx="1380" cy="120" r="10"/><circle cx="980" cy="560" r="12"/>
-      </g>
-      <g class="sp"><circle cx="95" cy="95" r="22" fill="url(#mtGlow)"/><circle cx="1500" cy="560" r="26" fill="url(#mtGlow)"/><circle cx="1150" cy="330" r="12" fill="url(#mtGlow)"/><circle cx="420" cy="380" r="14" fill="url(#mtGlow)"/><circle cx="1480" cy="920" r="18" fill="url(#mtGlow)"/></g>
-    </svg></div>
+    <canvas id="mtbg" aria-hidden="true"></canvas>
     <main class="mt">
       <header class="mt-head">
         <div><h1 class="mt-title tt" data-type="MY_TAKE" aria-label="My Take"></h1>
@@ -186,7 +160,35 @@ PAGES.mytake = (app) => {
   dlg.addEventListener("keydown",e=>{ if(e.key==="ArrowRight") open(cur+1); if(e.key==="ArrowLeft") open(cur-1); });
   dlg.addEventListener("cancel",e=>{ e.preventDefault(); close(); });
   const h = BUNDLE ? "" : location.hash.slice(1); if(h){ const i=T.findIndex((_,k)=>num(k)===h); if(i>=0) open(i); }
+  return startMosaic();
 };
+
+/* ===== My Take: pixel mosaic background (purple to pink to orange tiles) ===== */
+function startMosaic(){
+  const cv=$("#mtbg"), ctx=cv.getContext("2d"), reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const STOPS=[[0,[20,6,44]],[.28,[52,16,102]],[.5,[104,38,190]],[.68,[150,52,206]],[.82,[222,72,160]],[.93,[244,96,96]],[1,[255,168,28]]];
+  const col=v=>{ v=Math.max(0,Math.min(1,v)); let k=1; while(k<STOPS.length-1&&STOPS[k][0]<v) k++;
+    const [a,ca]=STOPS[k-1],[b,cb]=STOPS[k], t=(v-a)/(b-a||1); return ca.map((c,i)=>Math.round(c+(cb[i]-c)*t)); };
+  let W,H,S,cols,rows,jit=[],raf,alive=true,last=0;
+  function size(){ const d=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight; cv.width=W*d; cv.height=H*d; ctx.setTransform(d,0,0,d,0,0);
+    S=W<760?14:18; cols=Math.ceil(W/S)+1; rows=Math.ceil(H/S)+1; jit=Array.from({length:cols*rows},()=>Math.random()*.08-.04); draw(performance.now()); }
+  function draw(now){
+    const t=now/9000;
+    ctx.fillStyle="#0E0420"; ctx.fillRect(0,0,W,H);
+    for(let y=0;y<rows;y++) for(let x=0;x<cols;x++){
+      const u=x/cols, v=y/rows;
+      // smooth drifting clouds, brighter and warmer toward the bottom-right corner
+      const n=.45*Math.sin(u*5.2+t*1.3)+.35*Math.sin(v*4.4-t)+.25*Math.sin((u+v)*7.5+t*.8)+.15*Math.sin(u*13-v*9+t*1.7);
+      const f=.04+1.08*Math.pow(u*.55+v*.45,1.15)+.16*n+jit[y*cols+x];
+      const [r,g,b]=col(f);
+      ctx.fillStyle=`rgb(${r},${g},${b})`; ctx.fillRect(x*S,y*S,S-1,S-1);
+    }
+  }
+  function frame(now){ if(!alive) return; if(now-last>120){ draw(now); last=now; } raf=requestAnimationFrame(frame); }
+  size(); addEventListener("resize",size);
+  if(!reduce) raf=requestAnimationFrame(frame);
+  return ()=>{ alive=false; cancelAnimationFrame(raf); removeEventListener("resize",size); };
+}
 
 /* journey log media */
 const msrc = s => /^(https?:|data:|blob:)/.test(s) ? s : ROOT + s;
