@@ -277,57 +277,71 @@ function startPlexus(){
   return ()=>{ alive=false; cancelAnimationFrame(raf); removeEventListener("resize",size); removeEventListener("pointermove",mv); };
 }
 
-/* ===================== HOME HERO: typed name on moving blue background ===================== */
+/* ===================== HOME HERO: typed name on a pixel circuit board ===================== */
 function startHero(){
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const cv=$("#bg"), ctx=cv.getContext("2d"); let W,H,raf,alive=true,layer,traces=[],pulses=[];
-  const R=()=>Math.random();
+  // ---- pixel circuit board: drawn on a coarse grid, then scaled up with crisp pixels
+  const cv=$("#bg"), ctx=cv.getContext("2d"); let W,H,P,GW,GH,raf,alive=true,layer,wires=[],packets=[],leds=[],tick=0;
+  const R=()=>Math.random(), RI=n=>(Math.random()*n)|0;
   function size(){
-    const d=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight; cv.width=W*d; cv.height=H*d; ctx.setTransform(d,0,0,d,0,0);
-    layer=document.createElement("canvas"); layer.width=W*d; layer.height=H*d; const g=layer.getContext("2d"); g.setTransform(d,0,0,d,0,0);
-    g.fillStyle="#040A1E"; g.fillRect(0,0,W,H);
-    // chip floorplan: rows of translucent blocks with fine column lines
-    const rowH=Math.max(70,Math.min(120,H/7)), gap=rowH*.32;
-    for(let y=gap*.6;y<H;y+=rowH+gap){
-      let x=-R()*60;
-      while(x<W){ const w=60+R()*230; if(R()<.82){
-          const a=.03+R()*.08; g.fillStyle=`rgba(52,92,200,${a})`; g.fillRect(x,y,w,rowH);
-          g.strokeStyle=`rgba(110,150,255,${a*.9})`; g.lineWidth=1; g.strokeRect(x+.5,y+.5,w-1,rowH-1);
-          g.strokeStyle=`rgba(140,175,255,${a*.55})`; const cw=6+R()*14;
-          for(let cx=x+cw;cx<x+w;cx+=cw){ g.beginPath(); g.moveTo(cx+.5,y); g.lineTo(cx+.5,y+rowH); g.stroke(); }
-          if(R()<.5){ const sx=x+w*(.3+R()*.4); g.strokeStyle=`rgba(20,30,70,${a})`; g.beginPath(); g.moveTo(sx,y); g.lineTo(sx,y+rowH); g.stroke(); }
-        } x+=w+(R()<.3?20+R()*60:4); }
+    const d=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight; cv.width=W*d; cv.height=H*d; ctx.setTransform(d,0,0,d,0,0); ctx.imageSmoothingEnabled=false;
+    P=W<760?5:6; GW=Math.ceil(W/P); GH=Math.ceil(H/P);
+    layer=document.createElement("canvas"); layer.width=GW; layer.height=GH; const g=layer.getContext("2d");
+    const px=(x,y,c)=>{ g.fillStyle=c; g.fillRect(x,y,1,1); };
+    g.fillStyle="#040A1E"; g.fillRect(0,0,GW,GH);
+    // chip blocks in rows, with pin columns and a dithered fill
+    const rowH=Math.max(10,Math.round(GH/7)), gap=Math.max(3,Math.round(rowH*.3));
+    for(let y=gap;y<GH;y+=rowH+gap){
+      let x=-RI(8);
+      while(x<GW){ const w=8+RI(34);
+        if(R()<.8){
+          const dense=R()<.35;
+          g.fillStyle="#08143A"; g.fillRect(x,y,w,rowH);
+          if(dense) for(let yy=y+1;yy<y+rowH-1;yy++) for(let xx=x+1;xx<x+w-1;xx++) if((xx+yy)%2===0) px(xx,yy,"#0A1842");
+          const pin=2+RI(3); for(let xx=x+pin;xx<x+w-1;xx+=pin) for(let yy=y+1;yy<y+rowH-1;yy+=2) px(xx,yy,"#0E1F50");
+          g.fillStyle="#142A62"; g.fillRect(x,y,w,1); g.fillRect(x,y+rowH-1,w,1); g.fillRect(x,y,1,rowH); g.fillRect(x+w-1,y,1,rowH);
+        }
+        x+=w+(R()<.3?3+RI(8):1); }
     }
-    // traces
-    traces=[];
-    const nh=Math.round(H/26), nv=Math.round(W/70);
-    for(let i=0;i<nh;i++){ const y=Math.round(R()*H)+.5, x1=R()<.4?0:R()*W*.5, x2=R()<.4?W:x1+W*(.2+R()*.6); traces.push({x1,y1:y,x2,y2:y}); }
-    for(let i=0;i<nv;i++){ const x=Math.round(R()*W)+.5, y1=R()*H*.6, y2=y1+H*(.1+R()*.5); traces.push({x1:x,y1,x2:x,y2}); }
-    traces.forEach(t=>{ g.strokeStyle=`rgba(96,140,240,${.1+R()*.15})`; g.lineWidth=R()<.2?2:1; g.beginPath(); g.moveTo(t.x1,t.y1); g.lineTo(t.x2,t.y2); g.stroke();
-      const n=2+(R()*4|0); for(let k=0;k<n;k++){ const f=R(), px=t.x1+(t.x2-t.x1)*f, py=t.y1+(t.y2-t.y1)*f, s=3+(R()*3|0); g.fillStyle=`rgba(130,170,255,${.2+R()*.2})`; g.fillRect(px-s/2,py-s/2,s,s); } });
-    // fade to navy at the bottom, like the original
-    const fd=g.createLinearGradient(0,H*.72,0,H); fd.addColorStop(0,"rgba(4,10,30,0)"); fd.addColorStop(1,"rgba(4,10,30,.95)"); g.fillStyle=fd; g.fillRect(0,H*.72,W,H*.28);
-    pulses=Array.from({length:Math.round(traces.length*.18)},spawn);
+    // wires: L-shaped routes between two points, with vias at the ends and the bend
+    wires=[];
+    const n=Math.round((GW+GH)/12);
+    for(let i=0;i<n;i++){
+      const x0=RI(GW), y0=RI(GH), x1=RI(GW), y1=RI(GH), path=[];
+      const sx=Math.sign(x1-x0)||1, sy=Math.sign(y1-y0)||1;
+      if(R()<.5){ for(let x=x0;x!==x1;x+=sx) path.push([x,y0]); for(let y=y0;y!==y1+sy;y+=sy) path.push([x1,y]); }
+      else { for(let y=y0;y!==y1;y+=sy) path.push([x0,y]); for(let x=x0;x!==x1+sx;x+=sx) path.push([x,y1]); }
+      if(path.length<12) continue;
+      path.forEach(([x,y])=>px(x,y,"#132D6C"));
+      [path[0],path[path.length-1]].forEach(([x,y])=>{ g.fillStyle="#2E4E9E"; g.fillRect(x-1,y-1,2,2); });
+      wires.push(path);
+    }
+    // LEDs that blink now and then
+    leds=Array.from({length:Math.round(GW*GH/1600)},()=>({x:RI(GW),y:RI(GH),c:R()<.3?"#FF6A2B":"#6E93FF",on:R()<.5}));
+    // dithered fade into navy at the bottom
+    const f0=Math.round(GH*.75);
+    for(let y=f0;y<GH;y++){ const t=(y-f0)/(GH-f0); for(let x=0;x<GW;x++){ const th=[0,.5,.25,.75][(x%2)+2*(y%2)]; if(t>th) px(x,y,"#040A1E"); } }
+    packets=Array.from({length:Math.max(6,Math.round(wires.length*.5))},()=>spawn(true));
   }
-  function spawn(){ const t=traces[(R()*traces.length)|0], len=Math.hypot(t.x2-t.x1,t.y2-t.y1);
-    return {t,len,p:-R()*len,v:(.6+R()*1.6)*(R()<.5?1:-1),l:30+R()*70}; }
+  function spawn(anywhere){
+    const w=wires[RI(wires.length)], rev=R()<.5;
+    return { w, rev, i:anywhere?RI(w.length):0, speed:1+RI(3), hot:R()<.14, len:4+RI(4) };
+  }
+  const TAIL=["#EAF2FF","#A9C1FF","#6787DD","#3A57A8","#26407F","#1E3470","#1B2F66","#1A2C60"];
+  const HOT=["#FFE0B8","#FF9A5C","#FF6A2B","#C74A16","#8E3510","#5E260D","#3E1A0B","#2A1308"];
   size(); addEventListener("resize",size);
   function frame(){
     if(!alive) return;
-    ctx.drawImage(layer,0,0,W,H);
-    ctx.lineCap="round";
-    pulses.forEach((q,i)=>{
-      if(!reduce) q.p+=q.v;
-      if(q.p>q.len+q.l||q.p<-q.l-q.len) { pulses[i]=spawn(); pulses[i].p=pulses[i].v>0?-pulses[i].l:pulses[i].len+pulses[i].l; return; }
-      const {t}=q, dx=(t.x2-t.x1)/q.len, dy=(t.y2-t.y1)/q.len;
-      const a=Math.max(0,Math.min(q.len,q.p)), b=Math.max(0,Math.min(q.len,q.p-Math.sign(q.v)*q.l));
-      if(a===b) return;
-      const x1=t.x1+dx*b, y1=t.y1+dy*b, x2=t.x1+dx*a, y2=t.y1+dy*a;
-      const gr=ctx.createLinearGradient(x1,y1,x2,y2); gr.addColorStop(0,"rgba(255,255,255,0)"); gr.addColorStop(1,"rgba(235,242,255,.55)");
-      ctx.strokeStyle=gr; ctx.lineWidth=2; ctx.shadowColor="rgba(200,220,255,.5)"; ctx.shadowBlur=5;
-      ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+    tick++;
+    ctx.drawImage(layer,0,0,GW*P,GH*P);
+    for(const l of leds){ if(!reduce && R()<.004) l.on=!l.on; if(l.on){ ctx.fillStyle=l.c; ctx.fillRect(l.x*P,l.y*P,P,P); } }
+    packets.forEach((q,k)=>{
+      if(!reduce && tick%q.speed===0) q.i++;
+      if(q.i-q.len>=q.w.length){ packets[k]=spawn(false); return; }
+      const pal=q.hot?HOT:TAIL;
+      for(let t=q.len-1;t>=0;t--){ const idx=q.i-t; if(idx<0||idx>=q.w.length) continue;
+        const [x,y]=q.w[q.rev?q.w.length-1-idx:idx]; ctx.fillStyle=pal[Math.min(t,pal.length-1)]; ctx.fillRect(x*P,y*P,P,P); }
     });
-    ctx.shadowBlur=0;
     raf=requestAnimationFrame(frame);
   }
   raf=requestAnimationFrame(frame);
