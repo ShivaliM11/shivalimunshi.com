@@ -68,9 +68,13 @@ const PAGES = {};
 PAGES.home = (app) => {
   document.documentElement.classList.add("lock");
   document.title = "Shivali Munshi";
-  app.innerHTML = `<canvas id="bg" aria-hidden="true"></canvas>
+  app.innerHTML = `<div class="room" aria-hidden="true"></div>
+    <div class="tv"><div class="tv-screen">
+    <canvas id="bg" aria-hidden="true"></canvas><div class="tv-scan" aria-hidden="true"></div>
     <div class="hero"><h1 class="typed" aria-label="Shivali Munshi"><span id="typed"></span><span class="caret" aria-hidden="true"></span></h1>
-    </div>
+      <a class="start" id="start" href="${href("log")}"><span class="tri" aria-hidden="true">▶</span> <span id="startTxt">PRESS START</span></a>
+    </div><div class="tv-glass" aria-hidden="true"></div>
+    </div><span class="tv-brand" aria-hidden="true">SM·TV</span><span class="tv-led" aria-hidden="true"></span></div>
     <nav class="menu" aria-label="Pages">
       <a href="${href("log")}" class="gbx" data-key="1"><span class="k">1</span><span class="lbl">JOURNEY LOG<small>build notes + work timeline</small></span></a>
       <a href="${href("mytake")}" class="gbx" data-key="2"><span class="k">2</span><span class="lbl">MY TAKE<small>posts + thoughts</small></span></a>
@@ -308,7 +312,7 @@ function startHero(){
   const cv=$("#bg"), ctx=cv.getContext("2d"); let W,H,P,GW,GH,raf,alive=true,layer,wires=[],packets=[],leds=[],tick=0;
   const R=()=>Math.random(), RI=n=>(Math.random()*n)|0;
   function size(){
-    const d=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight; cv.width=W*d; cv.height=H*d; ctx.setTransform(d,0,0,d,0,0); ctx.imageSmoothingEnabled=false;
+    const d=Math.min(devicePixelRatio||1,2); W=cv.clientWidth; H=cv.clientHeight; cv.width=W*d; cv.height=H*d; ctx.setTransform(d,0,0,d,0,0); ctx.imageSmoothingEnabled=false;
     P=W<760?5:6; GW=Math.ceil(W/P); GH=Math.ceil(H/P);
     layer=document.createElement("canvas"); layer.width=GW; layer.height=GH; const g=layer.getContext("2d");
     const px=(x,y,c)=>{ g.fillStyle=c; g.fillRect(x,y,1,1); };
@@ -341,41 +345,49 @@ function startHero(){
       wires.push(path);
     }
     // LEDs that blink now and then
-    leds=Array.from({length:Math.round(GW*GH/1600)},()=>({x:RI(GW),y:RI(GH),c:R()<.3?"#FF6A2B":"#6E93FF",on:R()<.5}));
+    leds=Array.from({length:Math.round(GW*GH/900)},()=>{ const r=R(); return {x:RI(GW),y:RI(GH),c:r<.3?"#FF6A2B":r<.45?"#FFC857":"#6E93FF",on:R()<.5}; });
     // dithered fade into navy at the bottom
     const f0=Math.round(GH*.75);
     for(let y=f0;y<GH;y++){ const t=(y-f0)/(GH-f0); for(let x=0;x<GW;x++){ const th=[0,.5,.25,.75][(x%2)+2*(y%2)]; if(t>th) px(x,y,"#040A1E"); } }
-    packets=Array.from({length:Math.max(6,Math.round(wires.length*.5))},()=>spawn(true));
+    packets=Array.from({length:Math.max(10,Math.round(wires.length*.85))},()=>spawn(true));
   }
   function spawn(anywhere){
     const w=wires[RI(wires.length)], rev=R()<.5;
-    return { w, rev, i:anywhere?RI(w.length):0, speed:1+RI(3), hot:R()<.14, len:4+RI(4) };
+    return { w, rev, i:anywhere?RI(w.length):0, speed:1+RI(3), hot:R()<.3, gold:R()<.12, len:4+RI(4) };
   }
   const TAIL=["#EAF2FF","#A9C1FF","#6787DD","#3A57A8","#26407F","#1E3470","#1B2F66","#1A2C60"];
+  const GOLD=["#FFF6D6","#FFE08A","#FFC857","#C9962F","#8E6A1E","#5E4612","#3E2E0B","#2A1F08"];
   const HOT=["#FFE0B8","#FF9A5C","#FF6A2B","#C74A16","#8E3510","#5E260D","#3E1A0B","#2A1308"];
   size(); addEventListener("resize",size);
   function frame(){
     if(!alive) return;
     tick++;
     ctx.drawImage(layer,0,0,GW*P,GH*P);
-    for(const l of leds){ if(!reduce && R()<.004) l.on=!l.on; if(l.on){ ctx.fillStyle=l.c; ctx.fillRect(l.x*P,l.y*P,P,P); } }
+    for(const l of leds){ if(!reduce && R()<.012) l.on=!l.on; if(l.on){ ctx.fillStyle=l.c; ctx.fillRect(l.x*P,l.y*P,P,P); } }
     packets.forEach((q,k)=>{
       if(!reduce && tick%q.speed===0) q.i++;
       if(q.i-q.len>=q.w.length){ packets[k]=spawn(false); return; }
-      const pal=q.hot?HOT:TAIL;
+      const pal=q.gold?GOLD:q.hot?HOT:TAIL;
       for(let t=q.len-1;t>=0;t--){ const idx=q.i-t; if(idx<0||idx>=q.w.length) continue;
         const [x,y]=q.w[q.rev?q.w.length-1-idx:idx]; ctx.fillStyle=pal[Math.min(t,pal.length-1)]; ctx.fillRect(x*P,y*P,P,P); }
     });
+    if(!reduce && R()<.08) sparks.push({x:RI(GW),y:RI(GH),t:0,c:R()<.5?"#FFFFFF":R()<.5?"#FFC857":"#FF9A5C"});
+    sparks=sparks.filter(s=>{ s.t++; const a=s.t<6?s.t/6:Math.max(0,1-(s.t-6)/14); if(a<=0) return false;
+      ctx.globalAlpha=a; ctx.fillStyle=s.c; const X=s.x*P,Y=s.y*P;
+      ctx.fillRect(X,Y,P,P); if(s.t>2&&s.t<14){ ctx.fillRect(X-P,Y,P,P); ctx.fillRect(X+P,Y,P,P); ctx.fillRect(X,Y-P,P,P); ctx.fillRect(X,Y+P,P,P); }
+      ctx.globalAlpha=1; return true; });
     raf=requestAnimationFrame(frame);
   }
+  let sparks=[];
   raf=requestAnimationFrame(frame);
   // typing
   const NAME="Shivali Munshi.", el=$("#typed"); let i=0, timer;
   function type(){ clearTimeout(timer); i=0; el.textContent="";
-    if(reduce){ el.innerHTML=esc(NAME).replace(/\.$/,'<span class="dot">.</span>'); return; }
+    if(reduce){ el.innerHTML=esc(NAME).replace(/\.$/,'<span class="dot">.</span>'); $("#start").classList.add("show"); return; }
     const step=()=>{ ++i; if(NAME[i-1]!==" ") SFX.key(); el.innerHTML=esc(NAME.slice(0,i)).replace(/\.$/,'<span class="dot">.</span>');
-      if(i<NAME.length) timer=setTimeout(step, NAME[i-1]===" "?160:70+Math.random()*60); };
+      if(i<NAME.length) timer=setTimeout(step, NAME[i-1]===" "?160:70+Math.random()*60); else setTimeout(()=>$("#start").classList.add("show"),350); };
     timer=setTimeout(step,400); }
+  if(matchMedia("(hover: none)").matches) $("#startTxt").textContent="TAP TO START";
   type();
   return ()=>{ alive=false; cancelAnimationFrame(raf); clearTimeout(timer); removeEventListener("resize",size); };
 }
