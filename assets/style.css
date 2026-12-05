@@ -386,3 +386,9 @@ body::after{z-index:1}
 }
 @media (max-height:500px){.tv{top:calc(var(--top) + 76px);bottom:calc(var(--bot) + 74px)}.typed{font-size:min(7vw,15vh)}.menu{top:calc(var(--top) + 10px)}.menu .gbx{padding:8px 12px}.menu .gbx-row{bottom:calc(var(--bot) + 12px)}.menu .gbx.sm.icon{width:44px;height:44px}}
 @media (prefers-reduced-motion:reduce){.tv-led{animation:none}}
+/* cover name: same thick pixel font as MY_TAKE, black/grey stacked shadow */
+.typed{font-family:var(--pixel);font-weight:400;letter-spacing:.02em;font-size:clamp(34px,6.4vw,104px);line-height:1.05;color:#F3EEE2;
+  text-shadow:4px 4px 0 #3A3A44,8px 8px 0 #000}
+.typed .dot{background:#F3EEE2;box-shadow:4px 4px 0 #3A3A44,8px 8px 0 #000}
+@media (max-width:760px){.typed{font-size:clamp(34px,12.5vw,64px);text-shadow:3px 3px 0 #3A3A44,6px 6px 0 #000}.typed .dot{box-shadow:3px 3px 0 #3A3A44,6px 6px 0 #000}}
+@media (max-height:500px){.typed{font-size:min(6vw,13vh)}}
