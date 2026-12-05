@@ -450,7 +450,6 @@ function typeTitles(){
 /* ===== keyboard-click sound effects (Web Audio, synthesized: no sound files) ===== */
 const SFX=(()=>{
   let ctx=null, on=true, noise=null;
-  try{ on=localStorage.getItem("sfx")!=="off"; }catch(_){}
   function init(){
     if(ctx) return ctx;
     const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null;
@@ -491,7 +490,6 @@ function render(){
   const app = $("#app"); window.scrollTo(0,0);
   cleanup = (PAGES[page] || PAGES.home)(app) || null;
   typeTitles();
-  app.appendChild(sfxButton());
 }
 if (BUNDLE) addEventListener("hashchange", render);
 render();
