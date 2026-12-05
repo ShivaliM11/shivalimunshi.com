@@ -350,7 +350,7 @@ function startHero(){
   document.addEventListener("pointermove",e=>{
     const el=e.target.closest(SEL); if(!el) return;
     const r=el.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
-    el.classList.add("fx"); el.style.setProperty("--mx",(x*100)+"%"); el.style.setProperty("--my",(y*100)+"%");
+    el.classList.add("fx");
     if(!reduce){ const amt=Math.max(2,Math.min(8,600/r.width)); el.style.setProperty("--ry",((x-.5)*2*amt)+"deg"); el.style.setProperty("--rx",((.5-y)*2*amt)+"deg"); }
   });
   document.addEventListener("pointerout",e=>{ const el=e.target.closest(SEL); if(el && !el.contains(e.relatedTarget)){ el.style.setProperty("--rx","0deg"); el.style.setProperty("--ry","0deg"); el.classList.remove("fx"); } });
